@@ -1,0 +1,29 @@
+name: Verify MacMode download
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check ZIP, Developer ID, stapled ticket and Gatekeeper
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$TAG" == "v$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' Info.plist)" ]]
+          dir="$(mktemp -d)"
+          curl -fLsS --proto '=https' --retry 4 --retry-all-errors \
+            "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/$TAG/MacMode.zip" -o "$dir/MacMode.zip"
+          shasum -a 256 "$dir/MacMode.zip"
+          ditto -x -k "$dir/MacMode.zip" "$dir/unpacked"
+          ./release.sh verify "$dir/unpacked/MacMode.app"

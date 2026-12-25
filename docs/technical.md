@@ -1,4 +1,4 @@
-# MacMode 2.1.0
+# MacMode 2.1.1
 
 [한국어](../README.md) · [English](../README.en.md)
 
@@ -19,6 +19,10 @@ build/MacMode.app/Contents/MacOS/MacMode --battery-status
 ```
 
 Tests use mock power commands and shortcuts in temporary directories. They exercise timer expiry, cancellation and rollback, battery transitions, headset matching, stale command cancellation and reconnect sequencing. A passing test does not prove a particular Mac will remain awake.
+
+## Distribution
+
+See [release instructions](release.md) for Developer ID signing, Apple notarization and verification of the downloadable ZIP. Ordinary builds and tests require no paid account.
 
 ## System changes
 
