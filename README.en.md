@@ -5,7 +5,7 @@
 
 Finish an export or a download with the lid closed. Choose a timer between **5 minutes and 24 hours** or stay awake until you turn it off. When the timer expires, macOS can sleep again.
 
-**First public build 2.1.0** targets macOS 13 or later. The universal app contains Apple silicon and Intel binaries. The interface and Bluetooth switching were tested on an Apple silicon MacBook. Intel hardware and lid behavior across OS versions remain unverified.
+**Release 2.1.1** targets macOS 13 or later. The universal app contains Apple silicon and Intel binaries. The interface and Bluetooth switching were tested on an Apple silicon MacBook. Intel hardware and lid behavior across OS versions remain unverified.
 
 ## Install
 
@@ -13,7 +13,7 @@ Finish an export or a download with the lid closed. Choose a timer between **5 m
 2. Unzip and move **MacMode.app** to **Applications**. Quit the old version before replacing it.
 3. Open MacMode. Use **Language** at the bottom to select System, 한국어 or English. The interface updates immediately.
 
-**If macOS blocks the first launch**, this build is ad-hoc signed. It has no Apple Developer ID signature or notarization. Verify the download came from this repository. Only if you trust it, attempt to open it once, then check **System Settings → Privacy & Security → Open Anyway**. Stop if macOS reports damage or malware. Managed Macs may restrict installation. [Apple’s app security guide](https://support.apple.com/en-us/102445)
+**First launch** — The app in the 2.1.1 release ZIP is signed with Developer ID and notarized by Apple. If macOS asks whether to open an app downloaded from the internet, confirm the source and choose **Open**. If macOS cannot verify the developer or reports damage or malware, stop and check the [latest release](https://github.com/ZinfromK/MacMode/releases/latest). Managed Macs may have additional restrictions. [Apple’s app security guide](https://support.apple.com/en-us/102445)
 
 ## Start with five minutes
 
