@@ -1,0 +1,47 @@
+name: 오류 신고 · Report a bug
+description: 설치가 안 되거나 예상과 다르게 작동할 때 · Something isn't working
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        공개 글입니다. 기기 주소, 일련번호, 사용자 이름, 이메일과 비공개 화면은 가려 주세요.
+        This post is public. Remove device addresses, serial numbers, usernames, emails and private screenshots.
+  - type: dropdown
+    id: feature
+    attributes:
+      label: 어느 기능인가요? · Affected feature
+      options:
+        - 설치 및 실행 · Install or launch
+        - 덮개 및 잠자기 · Lid and sleep
+        - 타이머 · Timer
+        - 충전 · Charging
+        - AirPods
+        - 기타 · Other
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: 사용 환경 · Mac model, chip, macOS, MacMode version
+      placeholder: MacBook Air M3, macOS 26.4, MacMode 2.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: power
+    attributes:
+      label: 전원 · Power
+      options: ["어댑터 · AC", "배터리 · Battery", "모름 · Unsure"]
+  - type: dropdown
+    id: display
+    attributes:
+      label: 외부 화면 · External display
+      options: ["연결 · Connected", "없음 · None", "모름 · Unsure"]
+  - type: textarea
+    id: details
+    attributes:
+      label: 어떤 순서로 했고 어떤 결과가 나왔나요? · Steps, expected and actual result
+      placeholder: 사용한 버튼과 오류 메시지도 알려 주세요. Include the buttons you used and any error message.
+    validations:
+      required: true

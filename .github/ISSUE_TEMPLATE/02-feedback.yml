@@ -1,0 +1,26 @@
+name: 사용 후기 및 기능 제안 · Feedback and ideas
+description: 잘 된 환경이나 불편한 점을 알려 주세요 · Tell us what worked or what to improve
+title: "[Feedback] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        간단한 한 줄도 환영해요. 공개 글이므로 개인정보는 적지 마세요.
+        A short note is welcome. Leave personal information out of this public post.
+  - type: dropdown
+    id: category
+    attributes:
+      label: 종류 · Type
+      options: ["사용 후기 · Experience", "기능 제안 · Suggestion", "질문 · Question"]
+  - type: input
+    id: system
+    attributes:
+      label: 맥 모델 및 macOS 버전 · Mac model and macOS version
+      placeholder: MacBook Pro M4, macOS 26
+  - type: textarea
+    id: note
+    attributes:
+      label: 어떤 작업에 쓰셨나요? 무엇이 더 필요하세요? · What were you doing? What could be better?
+    validations:
+      required: true
